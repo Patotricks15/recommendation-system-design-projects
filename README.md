@@ -11,6 +11,31 @@ a declarative feature-engineering layer, offline evaluation, a batch/API
 serving entry point, a Floci-compatible AWS Terraform stack, an editable
 architecture diagram, and a LaTeX technical report compiled to PDF.
 
+## System design overview
+
+This reference architecture illustrates how the independent recommenders could
+fit together; it is not an implemented shared platform.
+
+```mermaid
+flowchart LR
+    A["User interactions, catalog and context"] --> B["Validate and prepare features"]
+    B --> C["Train retrieval and ranking models"]
+    C --> D["Offline ranking and diversity evaluation"]
+    D --> E["Versioned model and candidate index"]
+    E --> F["Retrieve candidates"]
+    B --> F
+    F --> G["Rank and apply eligibility filters"]
+    E --> G
+    G --> H["Diversity re-ranking"]
+    H --> I["Recommendations via batch or API"]
+    I --> J["Impressions, feedback and outcomes"]
+    J --> K["Monitor relevance, coverage and drift"]
+    K --> B
+```
+
+Online evaluation should account for exposure and selection bias; missing
+feedback is not necessarily a negative preference.
+
 ## Projects
 
 | # | Name | Dataset | Main method | Repository |
